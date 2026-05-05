@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Taskflow — To-Do</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Welcome popup modal -->
+  <div class="modal-overlay" id="welcomeModal">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-icon">✦</div>
+      <h2 class="modal-title">Welcome to Taskflow</h2>
+      <p class="modal-sub">Your clean, minimal space to get things done. Add tasks, set deadlines, stay on track.</p>
+      <button class="modal-btn" id="modalClose">Let's go →</button>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div class="app-wrapper" id="appWrapper">
+    <header class="app-header">
+      <div class="logo">✦ Taskflow</div>
+      <div class="header-stats">
+        <span id="statsText">0 tasks</span>
+      </div>
+    </header>
+
+    <main class="card" id="mainCard">
+      <div class="card-top">
+        <h1 class="card-title">My Tasks</h1>
+        <p class="card-date" id="todayDate"></p>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="taskInput" class="task-input" placeholder="What needs to be done?"/>
+        <input type="date" id="deadlineInput" class="date-input"/>
+        <button class="add-btn" id="addBtn">
+          <span class="btn-icon">+</span>
+          <span>Add</span>
+        </button>
+      </div>
+
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="done">Done</button>
+      </div>
+
+      <ul class="task-list" id="taskList">
+        <!-- Tasks rendered by JS -->
+      </ul>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📋</div>
+        <p>No tasks yet. Add one above!</p>
+      </div>
+
+      <div class="card-footer">
+        <button class="clear-btn" id="clearDone">Clear completed</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="static/js/script.js"></script>
+</body>
+</html>
